@@ -1,0 +1,65 @@
+{
+  "showOrphans": true,
+  "showArrow": false,
+  "nodeSizeMultiplier": 1.2,
+  "linkDistance": 140,
+  "repelStrength": 14,
+  "colorGroups": [
+    {
+      "query": "path:\"Week 1/\"",
+      "color": {
+        "a": 1,
+        "rgb": 15026253
+      }
+    },
+    {
+      "query": "path:\"Week 2/\"",
+      "color": {
+        "a": 1,
+        "rgb": 16214805
+      }
+    },
+    {
+      "query": "path:\"Week 3/\"",
+      "color": {
+        "a": 1,
+        "rgb": 16762173
+      }
+    },
+    {
+      "query": "path:\"Week 4/\"",
+      "color": {
+        "a": 1,
+        "rgb": 3187820
+      }
+    },
+    {
+      "query": "path:\"Week 5/\"",
+      "color": {
+        "a": 1,
+        "rgb": 1222036
+      }
+    },
+    {
+      "query": "path:\"Week 6/\"",
+      "color": {
+        "a": 1,
+        "rgb": 4088797
+      }
+    },
+    {
+      "query": "path:\"Week 7/\"",
+      "color": {
+        "a": 1,
+        "rgb": 9326278
+      }
+    },
+    {
+      "query": "path:\"Week 8/\"",
+      "color": {
+        "a": 1,
+        "rgb": 15285634
+      }
+    }
+  ]
+}
