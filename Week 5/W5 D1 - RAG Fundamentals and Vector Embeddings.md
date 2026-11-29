@@ -8,8 +8,8 @@ tags:
   - rag
   - embeddings
   - week-5
+lab: https://colab.research.google.com/drive/1YKJcX3cqYLSVJ8HNFBQqnyIJetL4FhkX
 ---
-
 # Week 5, Day 1: RAG Fundamentals
 
 > [!abstract] Summary
