@@ -1,3 +1,4 @@
+<<<<<<< main
 {
   "showRibbon": false,
   "floatingNavigation": true,
@@ -5,3 +6,10 @@
     "scrollable-code"
   ]
 }
+=======
+{
+  "showRibbon": false,
+  "showViewHeader": false,
+  "floatingNavigation": false
+}
+>>>>>>> origin/main
