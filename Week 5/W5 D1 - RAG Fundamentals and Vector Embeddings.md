@@ -10,7 +10,7 @@ tags:
   - week-5
 lab: https://colab.research.google.com/drive/1YKJcX3cqYLSVJ8HNFBQqnyIJetL4FhkX
 ---
-# Week 5, Day 1: RAG Fundamental
+# Week 5, Day 1: RAG Fundamentals
 
 > [!abstract] Summary
 > Day 1 of RAG week is an ideas day. It covers the **small idea** behind Retrieval Augmented Generation (put relevant knowledge into the prompt), a toy keyword-based implementation for a fictional company called Insurellm, and then the **big idea**: using vector embeddings from encoder models to find relevant context by meaning instead of by exact words.
