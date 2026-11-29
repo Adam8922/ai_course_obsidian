@@ -14,7 +14,7 @@
               "type": "markdown",
               "state": {
                 "file": "Week 5/W5 D1 - RAG Fundamentals and Vector Embeddings.md",
-                "mode": "source",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
@@ -185,6 +185,8 @@
   },
   "active": "aaf3a19d1579c598",
   "lastOpenFiles": [
+    "Week 3/W3 D1 - Hugging Face Platform and Google Colab.md",
+    "Week 5/W5 D1 - RAG Fundamentals and Vector Embeddings.md",
     "Week 3/W3 D4 - Transformers Internals and Quantization.md",
     "Untitled.canvas",
     "AI Engineer Core Track.md",
@@ -210,7 +212,6 @@
     "Week 5/Week 5 - Mastering RAG Build Advanced Solutions with Vector Embeddings.md",
     "Week 5/W5 D5 - Advanced RAG Techniques.md",
     "Week 5/W5 D4 - RAG Evaluation.md",
-    "Week 5/W5 D3 - Building a Complete RAG Pipeline.md",
     "Week 8",
     "Week 7",
     "Week 6",
