@@ -10,6 +10,7 @@ tags:
   - langchain
   - chroma
   - gradio
+lab: https://colab.research.google.com/drive/1aHti4URmNpTqt23zaRLfwm00nCwkWtgz
 ---
 
 # RAG Day 3 Explained: A Complete RAG Pipeline with LangChain, Chroma and Gradio
