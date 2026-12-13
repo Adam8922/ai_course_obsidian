@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" width="760" height="456" font-family="system-ui, -apple-system, sans-serif">
+<rect x="0.5" y="0.5" width="759.0" height="455.0" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="24.0" y="32.0" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start">Min-max scaling a cost</text>
+<text x="24.0" y="52.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">Cheapest ends up at 1 after flipping; one outlier squashes everything else</text>
+<rect x="24.0" y="68.0" width="712.0" height="178.0" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="380.0" y="92.0" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Three prices</text>
+<text x="44.0" y="134.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">Raw price</text>
+<line x1="180.0" y1="130.0" x2="700.0" y2="130.0" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="180.0" cy="130.0" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="180.0" y="118.0" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">100</text>
+<circle cx="310.0" cy="130.0" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="310.0" y="118.0" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">300</text>
+<circle cx="700.0" cy="130.0" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="700.0" y="118.0" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">900</text>
+<text x="44.0" y="180.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">Scaled 0 to 1</text>
+<line x1="180.0" y1="176.0" x2="700.0" y2="176.0" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="180.0" cy="176.0" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="180.0" y="164.0" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">0.00</text>
+<circle cx="310.0" cy="176.0" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="310.0" y="164.0" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">0.25</text>
+<circle cx="700.0" cy="176.0" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="700.0" y="164.0" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">1.00</text>
+<text x="44.0" y="226.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">Flipped 1 − x</text>
+<line x1="180.0" y1="222.0" x2="700.0" y2="222.0" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="700.0" cy="222.0" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="700.0" y="210.0" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">1.00</text>
+<circle cx="570.0" cy="222.0" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="570.0" y="210.0" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">0.75</text>
+<circle cx="180.0" cy="222.0" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="180.0" y="210.0" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">0.00</text>
+<rect x="24.0" y="258.0" width="712.0" height="178.0" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="380.0" y="282.0" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">With one outlier (10,000)</text>
+<text x="44.0" y="324.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">Raw price</text>
+<line x1="180.0" y1="320.0" x2="700.0" y2="320.0" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="180.0" cy="320.0" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="168.0" y="308.0" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">100</text>
+<circle cx="190.5" cy="320.0" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="192.5" y="340.0" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">300</text>
+<circle cx="222.0" cy="320.0" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="242.0" y="308.0" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">900</text>
+<circle cx="700.0" cy="320.0" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="700.0" y="308.0" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">10,000</text>
+<text x="44.0" y="370.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">Scaled 0 to 1</text>
+<line x1="180.0" y1="366.0" x2="700.0" y2="366.0" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="180.0" cy="366.0" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="168.0" y="354.0" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">0.00</text>
+<circle cx="190.5" cy="366.0" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="192.5" y="386.0" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">0.02</text>
+<circle cx="222.0" cy="366.0" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="242.0" y="354.0" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">0.08</text>
+<circle cx="700.0" cy="366.0" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="700.0" y="354.0" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">1.00</text>
+<text x="44.0" y="416.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">Flipped 1 − x</text>
+<line x1="180.0" y1="412.0" x2="700.0" y2="412.0" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="700.0" cy="412.0" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="712.0" y="400.0" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">1.00</text>
+<circle cx="689.5" cy="412.0" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="687.5" y="432.0" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">0.98</text>
+<circle cx="658.0" cy="412.0" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="638.0" y="400.0" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">0.92</text>
+<circle cx="180.0" cy="412.0" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="180.0" y="400.0" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">0.00</text>
+</svg>

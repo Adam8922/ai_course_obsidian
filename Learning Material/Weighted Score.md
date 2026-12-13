@@ -449,19 +449,17 @@ def test_bad_weights_are_rejected():
 - [ ] In `bayesian()`, change the default `m` to `0`, then `10000`, and explain the two rankings.
 - [ ] Chain it: feed the `PASS` list from [[Rule-Based Filtering]] into `rank()`.
 
-> [!todo] 🖼️ ASSET: Normalisation figure
-> **Show:** prices on a raw number line (100, 300, 900) mapped to 0 to 1, then flipped. Add a second line with an outlier (10,000) squashing the rest.
-> **Save as:** `ws-minmax.png`, then replace this box with `![[ws-minmax.png]]`
+![[ws-minmax.svg]]
 
-> [!todo] 🕹️ ASSET: Weight slider simulator
-> **Show:** one slider per criterion (auto-normalised to sum 1), live ranking, stacked bar of each place's points.
+> [!example] Weight simulator
+> Move the weights and see the ranking and each place's points change. [Open the simulator](assets/weight-simulator.html) (runs in your browser).
+>
+> ![[weight-simulator.png]]
 
-> [!todo] 📈 ASSET: Bayesian average chart
-> **Show:** adjusted rating (y) against number of votes (x) for R = 5.0 and C = 4.3, one line each for m = 10, 50, 200.
-> **Save as:** `ws-bayesian.png`, then replace this box with `![[ws-bayesian.png]]`
+![[ws-bayesian.svg]]
 
-> [!todo] 🧪 ASSET: Practice lab notebook
-> **Show:** build `min_max`, `bayesian` and `score` step by step, with checks after each step.
+> [!example] Practice lab notebook
+> Build `min_max`, `bayesian` and `score` step by step, with a check after each. [Open the notebook](assets/weighted-score-lab.ipynb).
 
 ---
 

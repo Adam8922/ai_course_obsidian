@@ -769,15 +769,17 @@ pytest -x              # stop at the first failure
 - [ ] Print a "rejections per rule" summary.
 - [ ] Add `extra="forbid"` to `TripConfig` and see which typos it catches.
 
-> [!todo] 🖼️ ASSET: Filter funnel figure
-> **Show:** 100 places shrinking after each rule (city → budget → access → rating), with the count removed at each step.
-> **Save as:** `rbf-funnel.png`, then replace this box with `![[rbf-funnel.png]]`
+![[rbf-funnel.svg]]
 
-> [!todo] 🕹️ ASSET: Rule playground (simulator)
-> **Show:** toggles for city, budget, strict/flexible and wheelchair. A list of places turns green or red live, with the reason on each.
+*How the list shrinks, rule by rule.*
 
-> [!todo] 🧪 ASSET: Practice lab notebook
-> **Show:** `models.py`, `rules.py` and tests as exercises with blanks, plus a solution section.
+> [!example] Rule playground
+> Toggle the trip settings and watch each place pass or fail, with the reason. [Open the simulator](assets/rule-playground.html) (runs in your browser).
+>
+> ![[rule-playground.png]]
+
+> [!example] Practice lab notebook
+> Fill in the blanks for the models, rules and tests. Solutions are at the bottom. [Open the notebook](assets/rule-filtering-lab.ipynb).
 
 ---
 

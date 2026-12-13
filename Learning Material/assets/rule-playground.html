@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule playground</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="simulators.css">
+<style>
+:root{color-scheme:light dark}
+.lbl2{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sweep .lbl{min-width:118px}.sweep .val{min-width:62px}
+.row{padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.note{font-size:12.5px;color:var(--muted)}
+.stack{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--chip);margin:8px 0 6px}
+.inputs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.inputs-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bar"><span class="lbl2">City</span><button data-k="city" data-v="Cairo">Cairo</button><button data-k="city" data-v="Luxor">Luxor</button>
+    <span class="lbl2">Budget</span><button data-k="flex" data-v="0">Strict</button><button data-k="flex" data-v="1">Flexible (+15%)</button>
+    <button data-k="wheel">Needs wheelchair</button></div>
+  <div class="sweep"><span class="lbl">Ticket budget</span><input type="range" id="budget" min="50" max="1000" step="25" value="500" aria-label="Budget per ticket"><span class="val" id="bv"></span></div>
+  <div class="results-row">
+    <div class="stat primary"><span class="stat-lbl">Pass</span><span class="stat-val" id="np" aria-live="polite"></span></div>
+    <div class="stat"><span class="stat-lbl">Rejected</span><span class="stat-val" id="nr"></span></div>
+    <div class="stat"><span class="stat-lbl">Price limit</span><span class="stat-val" id="lim"></span></div>
+  </div>
+  <div class="panel" id="list"></div>
+</main>
+<script>
+// name, city, price (null = unknown), rating, wheelchair  (demo data)
+const P=[["History Museum","Cairo",300,4.6,1],["Desert Safari","Cairo",900,4.7,0],["Old Bazaar","Cairo",null,4.3,0],["Citadel","Cairo",550,4.5,0],["River Walk","Cairo",100,3.8,1],["Luxor Temple","Luxor",400,4.8,1],["Valley Tour","Luxor",750,4.9,0]];
+const S={city:"Cairo",flex:"0",wheel:false},$=id=>document.getElementById(id);
+function draw(){
+  const b=+$("budget").value,flex=S.flex=="1",lim=b*(flex?1.15:1);
+  $("budget").style.setProperty("--p",100*(b-50)/950+"%");$("bv").textContent=b;$("lim").textContent=lim.toFixed(0);
+  document.querySelectorAll("[data-k]").forEach(e=>{const on=e.dataset.k=="wheel"?S.wheel:S[e.dataset.k]==e.dataset.v;e.classList.toggle("active",on);e.setAttribute("aria-pressed",on)});
+  let n=0;
+  $("list").innerHTML=P.map(([name,c,price,r,a])=>{
+    const res=[["city",c==S.city,`place is in ${c}, trip is in ${S.city}`],
+      ["budget",price===null?flex:price<=lim,price===null?"price unknown":`price ${price}, limit ${lim.toFixed(0)}`],
+      ["access",a||!S.wheel,a||!S.wheel?"accessibility requirement met":"no wheelchair access"],
+      ["min_rating",r>=4,`rating ${r}, minimum 4.0`]];
+    const bad=res.filter(x=>!x[1]),ok=!bad.length;n+=ok;
+    return `<div class="row"><div class="line"><span>${name}</span><span class="badge ${ok?"ok":"err"}">${ok?"PASS":"REJECT"}</span></div><div class="note">${(ok?res:bad).map(x=>x[0]+": "+x[2]).join(" · ")}</div></div>`}).join("");
+  $("np").textContent=n;$("nr").textContent=P.length-n;
+}
+document.addEventListener("click",e=>{const d=e.target.dataset;if(!d.k)return;d.k=="wheel"?S.wheel=!S.wheel:S[d.k]=d.v;draw()});
+$("budget").addEventListener("input",draw);draw();
+</script>
+</body>
+</html>
