@@ -452,14 +452,41 @@ def test_bad_weights_are_rejected():
 ![[ws-minmax.svg]]
 
 > [!example] Weight simulator
-> Move the weights and see the ranking and each place's points change. [Open the simulator](assets/weight-simulator.html) (runs in your browser).
->
-> ![[weight-simulator.png]]
+> Move the weights and see the ranking and each place's points change.
+
+```dataviewjs
+const p = "Learning Material/assets/weight-simulator.html";
+let html = await app.vault.adapter.read(p);
+const simCss = await app.vault.adapter.read("Learning Material/assets/simulators.css");
+html = html.replace('<link rel="stylesheet" href="simulators.css">', `<style>${simCss}</style>`);
+
+const f = dv.container.createEl("iframe");
+f.scrolling = "no";
+f.setAttribute("allowtransparency", "true");
+f.style.cssText = "width:100%;border:none;background-color:transparent!important;overflow:hidden;box-sizing:border-box;color-scheme:inherit";
+
+const resize = () => {
+  const doc = f.contentDocument;
+  if (doc?.body) {
+    f.style.height = (Math.ceil(doc.body.getBoundingClientRect().height) + 2) + "px";
+  }
+};
+
+f.addEventListener("load", () => {
+  resize();
+  const doc = f.contentDocument;
+  if (doc?.body) {
+    new ResizeObserver(resize).observe(doc.body);
+  }
+});
+
+f.srcdoc = html;
+```
 
 ![[ws-bayesian.svg]]
 
 > [!example] Practice lab notebook
-> Build `min_max`, `bayesian` and `score` step by step, with a check after each. [Open the notebook](assets/weighted-score-lab.ipynb).
+> Build `min_max`, `bayesian` and `score` step by step, with a check after each. [Open the notebook](https://colab.research.google.com/drive/1Y_IzobK2CkD_aUTzeYtSHfKqDKzhftj9).
 
 ---
 

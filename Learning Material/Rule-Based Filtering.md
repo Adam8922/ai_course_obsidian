@@ -774,12 +774,39 @@ pytest -x              # stop at the first failure
 *How the list shrinks, rule by rule.*
 
 > [!example] Rule playground
-> Toggle the trip settings and watch each place pass or fail, with the reason. [Open the simulator](assets/rule-playground.html) (runs in your browser).
->
-> ![[rule-playground.png]]
+> Toggle the trip settings and watch each place pass or fail, with the reason.
+
+```dataviewjs
+const p = "Learning Material/assets/rule-playground.html";
+let html = await app.vault.adapter.read(p);
+const simCss = await app.vault.adapter.read("Learning Material/assets/simulators.css");
+html = html.replace('<link rel="stylesheet" href="simulators.css">', `<style>${simCss}</style>`);
+
+const f = dv.container.createEl("iframe");
+f.scrolling = "no";
+f.setAttribute("allowtransparency", "true");
+f.style.cssText = "width:100%;border:none;background-color:transparent!important;overflow:hidden;box-sizing:border-box;color-scheme:inherit";
+
+const resize = () => {
+  const doc = f.contentDocument;
+  if (doc?.body) {
+    f.style.height = (Math.ceil(doc.body.getBoundingClientRect().height) + 2) + "px";
+  }
+};
+
+f.addEventListener("load", () => {
+  resize();
+  const doc = f.contentDocument;
+  if (doc?.body) {
+    new ResizeObserver(resize).observe(doc.body);
+  }
+});
+
+f.srcdoc = html;
+```
 
 > [!example] Practice lab notebook
-> Fill in the blanks for the models, rules and tests. Solutions are at the bottom. [Open the notebook](assets/rule-filtering-lab.ipynb).
+> Fill in the blanks for the models, rules and tests. Solutions are at the bottom. [Open the notebook](https://colab.research.google.com/drive/1SwYpPD3HlIt-kc0I4oxWN5kBiU36R0Ce).
 
 ---
 
