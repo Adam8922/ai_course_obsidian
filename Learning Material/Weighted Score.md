@@ -73,18 +73,6 @@ flowchart LR
     E --> F["Sort = ranking"]
 ```
 
-### Learn by watching
-
-![](https://www.youtube.com/watch?v=sxEqtjLC0aM)
-
-[Watch on YouTube](https://youtu.be/sxEqtjLC0aM)
-
-> [!todo] 🎬 Video summary pending
-> The video's title and content could not be retrieved, so there is no summary yet (its place in this note is also a guess). Add 4 to 6 bullets after watching:
-> - Topic:
-> - Key ideas:
-> - What we can use in the app:
-
 ---
 
 ## 2. Criteria and direction
@@ -99,6 +87,25 @@ Cost criteria must be **flipped** so that 1 always means "best": $\text{value} =
 ---
 
 ## 3. Normalisation with Min-Max scaling
+
+### Why scale at all
+
+Without scaling, the biggest numbers win. With equal weights, a rating of 4.6 and a price of 300 give $0.5 \times 4.6 + 0.5 \times 300 = 152.3$: the price decides almost everything.
+
+![](https://www.youtube.com/watch?v=sxEqtjLC0aM)
+
+[Watch on YouTube](https://youtu.be/sxEqtjLC0aM): *Standardization vs Normalization Clearly Explained!*, Normalized Nerd.
+
+> [!summary] Video summary
+> - **Feature scaling** changes a feature's values, for example subtract one number, then divide by another. On a histogram this shifts and squeezes it.
+> - **Min-max normalisation** maps the data to the range 0 to 1.
+> - **Standardisation** subtracts the mean and divides by the standard deviation, giving mean 0 and standard deviation 1.
+> - **Common myth:** standardisation does **not** make data normally distributed. It is a linear change, so a skewed shape stays skewed. Changing the shape needs non-linear transforms such as log or square root.
+> - **Why it matters (1):** gradient descent converges faster. With very different feature ranges, step sizes are uneven and the updates can oscillate.
+> - **Why it matters (2):** in distance-based methods (k-NN, k-means), the feature with the larger scale would otherwise dominate the distance.
+
+> [!warning] Slip in the video's wording
+> For min-max, the transcript says to divide by the difference between the max and **mean**. The correct divisor is max minus **min**, as in the formula below.
 
 ### What `MinMaxScaler` does
 
@@ -153,6 +160,28 @@ print(1 - scaled.ravel())
 > print(scaler.transform([[300.0], [1500.0]]).ravel())
 > ```
 > **Output:** `[0.3 1. ]`
+
+### Min-max or standardisation?
+
+| | Min-max | Standardisation |
+| --- | --- | --- |
+| Formula | $\frac{x - x_{min}}{x_{max} - x_{min}}$ | $\frac{x - \mu}{\sigma}$ |
+| Result | 0 to 1 | Mean 0, std 1. Can be negative, no fixed limits |
+| Prices 100, 300, 900 | 0.00, 0.25, 1.00 | -0.98, -0.39, 1.37 |
+| Shape of the data | Unchanged | Unchanged |
+
+```python
+import numpy as np
+from sklearn.preprocessing import StandardScaler
+
+prices = np.array([[100.0], [300.0], [900.0]])
+print(StandardScaler().fit_transform(prices).ravel().round(2))
+```
+
+**Output:** `[-0.98 -0.39  1.37]`
+
+> [!tip] Our choice: min-max
+> Every criterion lands between 0 and 1, so the weighted total maps cleanly to a 0 to 100 score. Negative z-scores would not.
 
 ---
 
@@ -443,12 +472,14 @@ def test_bad_weights_are_rejected():
 | Criterion | One thing we judge options on |
 | Weight | How much a criterion matters |
 | Normalisation | Putting values on a shared scale |
+| Standardisation | Rescaling to mean 0 and standard deviation 1 |
 | Prior | What we assume before seeing an item's own votes |
 | Sensitivity analysis | Checking how results react to weight changes |
 
 **Sources and further reading**
 
 - [Weighted sum model](https://en.wikipedia.org/wiki/Weighted_sum_model)
+- [Standardization vs Normalization (video)](https://youtu.be/sxEqtjLC0aM)
 - [MinMaxScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html)
 - [Bayesian average](https://en.wikipedia.org/wiki/Bayesian_average)
 - [IMDb weighted average ratings](https://help.imdb.com/article/imdb/track-movies-tv/weighted-average-ratings/GWT2DSBYVT2F25SK)

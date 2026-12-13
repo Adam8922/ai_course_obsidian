@@ -443,22 +443,22 @@ Many rules inside one long `if / elif` block become hard to change. The **Strate
 [Watch on YouTube](https://youtu.be/n2b_Cxh20Fw): *How to Implement the Strategy Design Pattern in Python*, ArjanCodes.
 
 > [!summary] Video summary
-> Built from the video's description, chapter list and [code repository](https://github.com/ArjanCodes/2021-pythonic-strategy), not from watching it.
+> **Example:** a support-ticket app that processes tickets first in first out, first in last out, or in random order. The starting code chooses with an `if / elif` chain on a string.
 >
-> **Example used:** a customer-support app that must process tickets in different orders (first-in, last-in, random). The starting version picks the order with an `if / elif` chain on a string. The video then rewrites it several ways:
+> **The pattern:** agree on one signature, write each behaviour to match it, and pass the chosen one in. The caller knows *how to call it*, not what it does.
 >
-> | Time | Version | How a strategy is defined |
-> | --- | --- | --- |
-> | 4:40 | Classic OO | Abstract base class, one subclass per strategy |
-> | 11:58 | Protocol | Any class with the right method, no inheritance |
-> | 14:20 | `__call__` | Class instances that can be called like functions |
-> | 16:21 | Functions | Plain functions typed with `Callable` |
-> | 22:45 | Closures | A function that builds a configured strategy |
+> | Time | Version | How a strategy is defined | Trade-off |
+> | --- | --- | --- | --- |
+> | 4:40 | Classic OO | Abstract base class plus subclasses | Stricter, but the most code |
+> | 11:58 | Protocol | Any class with a matching method | No inheritance, but a mismatch may not be caught |
+> | 14:20 | `__call__` | The object itself is called | Shorter |
+> | 16:21 | Functions | Plain functions, typed with a `Callable` alias | Simplest, but passing settings is awkward |
+> | 22:45 | Closures | A function takes the settings and returns the strategy | Settings without a class |
 >
-> **Takeaway for us:** the app code receives the behaviour as an argument, so adding one never means editing the app code.
+> **Main message:** the goal is **less coupling**, not using this exact pattern. Functions, classes and callable objects all work, so the choice is partly taste.
 
-> [!bug] Copying the closure example?
-> In the repo's `function2` version, `use_seed` is hard-coded to `False`, so the seed you pass is ignored.
+> [!tip] Copying the closure example?
+> The video adds a `use_seed` variable to show that a closure can hold local settings. The [code repository](https://github.com/ArjanCodes/2021-pythonic-strategy) leaves it `False`, so the seed you pass is ignored. Make it a parameter if you need it.
 
 ### How it maps to our filter
 
